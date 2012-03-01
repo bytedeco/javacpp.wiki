@@ -1,5 +1,5 @@
+#summary A guide on how to run JavaCPP together with Maven 3.
 #labels Phase-Deploy
-#A guide on how to run JavaCPP together with Maven 3.
 
 = Getting Started =
 
