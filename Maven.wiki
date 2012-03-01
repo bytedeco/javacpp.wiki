@@ -1,0 +1,94 @@
+#labels Phase-Deploy
+#A guide on how to run JavaCPP together with Maven 3.
+
+= Getting Started =
+
+For now, JavaCPP has not been uploaded to the central Maven repository. Until then, the binaries are hosted at http://maven.ejwa.se/, meaning we need to specify an additional repository.
+
+To use JavaCPP in your Maven project, add the following sections to your project POM:
+
+{{{
+<repositories>
+	<repository>
+		<id>ejwa-public</id>
+		<url>http://maven.ejwa.se</url>
+		<name>Public Ejwa Software Maven Repository</name>
+	</repository>
+</repositories>
+
+<dependencies>
+	<dependency>
+		<groupId>com.googlecode</groupId>
+		<artifactId>javacpp</artifactId>
+		<version>20120218</version>
+	</dependency>
+</dependencies>
+}}}
+
+After adding this (and letting Maven download), you should be able to access JavaCPP classes and annotations.
+
+
+= Running JavaCPP during build =
+
+We also need to be able to actually execute JavaCPP from within the maven life-cycle, so that we can build the bindings. This can be accomplished by using the Maven dependency plugin and the Exec plugin.
+
+To use these plugins, we need to add the following section to the POM:
+
+{{{
+<plugins>
+	<plugin>
+		<groupId>org.apache.maven.plugins</groupId>
+		<artifactId>maven-dependency-plugin</artifactId>
+		<version>2.3</version>
+		<executions>
+			<execution>
+				<goals>
+					<goal>properties</goal>
+				</goals>
+			</execution>
+		</executions>
+	</plugin>
+	<plugin>
+		<groupId>org.codehaus.mojo</groupId>
+		<artifactId>exec-maven-plugin</artifactId>
+		<version>1.2.1</version>
+	</plugin>
+</plugins>
+}}}
+
+Once added, JavaCPP can be invoked from the POM by adding an execution block under the Exec plugin that looks something like this:
+
+{{{
+<plugin>
+	<groupId>org.codehaus.mojo</groupId>
+	<artifactId>exec-maven-plugin</artifactId>
+	<version>1.2.1</version>
+	<executions>
+		<execution>
+			<id>build-jnilib</id>
+			<phase>process-classes</phase>
+			<goals>
+				<goal>exec</goal>
+			</goals>
+			<configuration>
+				<executable>java</executable>
+				<arguments>
+					<argument>-jar</argument>        <argument>${com.googlecode:javacpp:jar}</argument>
+					<argument>-classpath</argument>  <argument>${project.build.outputDirectory}</argument>
+					<argument>-d</argument>          <argument>${project.build.outputDirectory}/lib/</argument>
+				</arguments>
+			</configuration>
+		</execution>
+	</executions>
+</plugin>
+}}}
+
+Ofcourse, depending on what you are compiling with, you might have to tweak some of the default properties of JavaCPP. For example,
+under Android you might want to point platform.root to the root of the NDK. this can be done by adding something like the following
+under arguments:
+
+{{{
+<argument>-Dplatform.root=${env.ANDROID_NDK_HOME}</argument>
+}}}
+
+Presuming that the environment variable ANDROID_NDK_HOME points in the right direction.
