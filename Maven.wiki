@@ -1,5 +1,5 @@
 #summary A guide on how to run JavaCPP together with Maven 3.
-#labels Phase-Deploy
+#labels Phase-Deploy,Featured
 
 = Getting Started =
 
@@ -20,7 +20,7 @@ To use JavaCPP in your Maven project, add the following sections to your project
 	<dependency>
 		<groupId>com.googlecode</groupId>
 		<artifactId>javacpp</artifactId>
-		<version>20120218</version>
+		<version>20120303</version>
 	</dependency>
 </dependencies>
 }}}
@@ -83,9 +83,13 @@ Once added, JavaCPP can be invoked from the POM by adding an execution block und
 </plugin>
 }}}
 
-Ofcourse, depending on what you are compiling with, you might have to tweak some of the default properties of JavaCPP. For example,
-under Android you might want to point platform.root to the root of the NDK. this can be done by adding something like the following
-under arguments:
+You might also want to reference the appropriate properties file for the platform you want to compile for. If you are compiling for something like Android, you would add the following:
+
+{{{
+<argument>-properties</argument> <argument>android-arm</argument>
+}}}
+
+Ofcourse, depending on what you are compiling with, you might have to tweak some of the default properties of JavaCPP. For example, under Android you might want to point platform.root to the root of the NDK. This can be done by adding something like the following under arguments:
 
 {{{
 <argument>-Dplatform.root=${env.ANDROID_NDK_HOME}</argument>
