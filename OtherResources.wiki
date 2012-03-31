@@ -7,5 +7,6 @@ Apart from the bindings in [http://code.google.com/p/javacv/ JavaCV], people hav
 
 = Details =
 
-  * [https://github.com/Jotschi/javacpp-examples javacpp-examples by Jotschi]
   * [https://github.com/eungju/skia-javacpp Skia Java Binding]
+  * [http://code.google.com/p/dinja-engine/ An OpenGL ES 2 3D engine for Android with physics support]
+  * [https://github.com/Jotschi/javacpp-examples javacpp-examples by Jotschi]
