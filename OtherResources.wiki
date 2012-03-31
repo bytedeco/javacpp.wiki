@@ -1,0 +1,11 @@
+#summary Links to other sites with resources related to JavaCPP.
+#labels Featured
+
+= Introduction =
+
+Apart from the bindings in [http://code.google.com/p/javacv/ JavaCV], people have started using JavaCPP to provide an interface to other C/C++ libraries. I am providing here a list of the projects that I am aware of. Please keep me informed of any updates or missing links, thank you!
+
+= Details =
+
+  * [https://github.com/Jotschi/javacpp-examples javacpp-examples by Jotschi]
+  * [https://github.com/eungju/skia-javacpp Skia Java Binding]
