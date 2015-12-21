@@ -26,7 +26,7 @@ After doing this, we should be able to access [JavaCPP classes and annotations](
 
 # Running Javacpp at Build Time
 
-To build the native bindings, we also need to execute JavaCPP from within the Gradle lifecycle. The following code of gradle will help us with this.
+To build the native bindings, we also need to execute javacpp from within the gradle lifecycle. The following code of gradle will help us with this.
 
 ```xml
 android {
@@ -41,7 +41,7 @@ android {
                         '-Dplatform.root=/path/to/android-ndk-r10e',
                         '-Dplatform.compiler=/path/to/android-ndk-r10e/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin/arm-linux-androideabi-g++',
                         '-Dplatform.includepath=/path/to/android-ndk-r10e/sources/cxx-stl/gnu-libstdc++/4.9/include:/path/to/android-ndk-r10e/sources/cxx-stl/gnu-libstdc++/4.9/libs/armeabi/include:/path/to/your/own/header_file_folder',
-                        '-Dplatform.linkpath=/home/shekmun/android/android-ndk-r10e/sources/cxx-stl/gnu-libstdc++/4.9/libs/armeabi:/path/to/your/own/library_folder',
+                        '-Dplatform.linkpath=/path/to/android-ndk-r10e/sources/cxx-stl/gnu-libstdc++/4.9/libs/armeabi:/path/to/your/own/library_folder',
                         '-d', 'libs/armeabi'
             }
             println 'javacpp done'
