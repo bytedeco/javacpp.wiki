@@ -83,4 +83,4 @@ Ather adding the three part of code into your gradle file, your javacpp should b
 
 # Tips
 
-I'm working on ubuntu 15.10 (x64) and Android studio 1.5 and gradle 1.3.0.
+I'm working on ubuntu 15.10 (x64), Android studio 1.5, gradle 1.3.0 and javacpp 1.1.
