@@ -56,7 +56,7 @@ The two line of println *** will print the message when you rebuild (Build->Rebu
 java javacpp.jar -cp *** -properties *** ...
 ```
 
-And after that a .cpp file will created by javacpp.jar according the javacpp code and annotaions your write in your android java code. And then another command will run (you can see it in the gradle console):
+And after that a .cpp file will created by javacpp.jar according the javacpp code and annotaions your write in your android java code. The file will be deleted automatically if the javacpp finished properly. If it failed you will see it in your libs folder. And then another command will run (you can see it in the gradle console):
 
 ```xml
 /path/to/android-ndk-r10e/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin/arm-linux-androideabi-g++ --sysroot=/path/android-ndk-r10e/platforms/android-14/arch-arm/ -I/path/to/android-ndk-r10e/sources/cxx-stl/gnu-libstdc++/4.9/include -I/path/to/android-ndk-r10e/sources/cxx-stl/gnu-libstdc++/4.9/libs/armeabi/include -I/path/to/your/own/header_file_folder libs/armeabi/name_after_your_annotation.cpp -march=armv5te -mtune=xscale -msoft-float -Wl,-rpath,lib/ -DANDROID -ffunction-sections -funwind-tables -fstack-protector -funswitch-loops -finline-limit=300 -Wall -O3 -nodefaultlibs -fPIC -shared -Wl,--no-undefined -s -o libs/armeabi/name_after_your_annotation.so -L/path/to/android-ndk-r10e/sources/cxx-stl/gnu-libstdc++/4.9/libs/armeabi -L/path/to/your/own/library_folder -lyour_own_lib -llog -lgnustl_static -lgcc -ldl -lz -lm -lc 
@@ -66,7 +66,7 @@ See, it's very similar to the g++ command line. So you should know what the para
 
 # Importance
 
-To make the javacpp work property, we need to disable the default NDK build call of Android studio with the following code:
+To make the javacpp work properly, we need to disable the default NDK build call of Android studio with the following code:
 
 ```xml
 android {
