@@ -1,6 +1,7 @@
  * [[Basic Concepts]]
  * [[Build Script]]
  * [[Examples]]
+ * [[Gradle]]
  * [[Interface Thrust and CUDA]]
  * [[Java Code]]
  * [[Maven]]
