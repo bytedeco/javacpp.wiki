@@ -4,7 +4,7 @@ Created Dec 21, 2015 by shekmun
 
 # Introduction
 
-If you are using Android studio and want to use Javacpp for running the native code. The Android studio is using a new build manager gradle which is similar to maven. The gradle will do a lot of work automatically including running the command line with javacpp.jar to produce the .so library.
+If you are using Android studio and want to use Javacpp for running the native code, here is a simple reference. The Android studio is using a new build manager gradle which is similar to maven. The gradle will do a lot of work automatically including running the command line with javacpp.jar to produce the .so library.
 
 # Getting Started
 
