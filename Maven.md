@@ -82,6 +82,16 @@ To use the built in JavaCPP plugin add this to your pom file
 </plugin>
 ```
 
+Add this to your properties to make it easier to skip parts of the build.
+If this is not needed you can also remove the skip values from the configuration in the above plugin.
+```
+<properties>
+  <javacpp.cppbuild.skip>false</javacpp.cppbuild.skip> <!-- To skip execution of cppbuild.sh: -Djavacpp.cppbuild.skip=true -->
+  <javacpp.parser.skip>false</javacpp.parser.skip>     <!-- To skip header file parsing phase: -Djavacpp.parser.skip=true  -->
+  <javacpp.compiler.skip>false</javacpp.compiler.skip> <!-- To skip native compilation phase: -Djavacpp.compiler.skip=true -->
+</propterties>
+```
+
 ## Use Dependency and execute maven plugin
 To use the former set of plugins, we can add the following section to the `pom.xml` file:
 
