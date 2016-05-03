@@ -27,6 +27,61 @@ After adding this (and letting Maven download), we should be able to access [Jav
 
 To build the native bindings, we also need to execute JavaCPP from within the Maven lifecycle, This can be accomplished by using the Maven dependency and exec plugins, or alternatively with [the built-in mojo plugin of JavaCPP](http://bytedeco.org/javacpp/apidocs/org/bytedeco/javacpp/tools/BuildMojo.html).
 
+## Running with the JavaCPP build plugin
+
+To use the built in JavaCPP plugin add this to your pom file
+
+```
+<plugin>
+  <groupId>org.bytedeco</groupId>
+  <artifactId>javacpp</artifactId>
+  <version>${project.parent.version}</version>
+  <configuration>
+    <properties>${javacpp.platform}</properties>
+    <propertyKeysAndValues>
+      <property>
+        <name>platform.root</name>
+        <value>${javacpp.platform.root}</value>
+      </property>
+      <property>
+        <name>platform.compiler</name>
+        <value>${javacpp.platform.compiler}</value>
+      </property>
+    </propertyKeysAndValues>
+    <classPath>${project.build.outputDirectory}</classPath>
+    <includePath>${basedir}/cppbuild/${javacpp.platform}/include/</includePath>
+    <linkPath>${basedir}/cppbuild/${javacpp.platform}/lib/</linkPath>
+    <preloadPath>${basedir}/cppbuild/${javacpp.platform}/bin/</preloadPath>
+  </configuration>
+  <executions>
+    <execution>
+      <id>javacpp.parser</id>
+      <phase>generate-sources</phase>
+      <goals>
+        <goal>build</goal>
+      </goals>
+      <configuration>
+        <skip>${javacpp.parser.skip}</skip>
+        <outputDirectory>${project.build.sourceDirectory}</outputDirectory>
+        <classOrPackageName>org.bytedeco.javacpp.presets.*</classOrPackageName>
+      </configuration>
+    </execution>
+    <execution>
+      <id>javacpp.compiler</id>
+      <phase>process-classes</phase>
+      <goals>
+        <goal>build</goal>
+      </goals>
+      <configuration>
+        <skip>${javacpp.compiler.skip}</skip>
+        <classOrPackageName>org.bytedeco.javacpp.*</classOrPackageName>
+        <copyLibs>true</copyLibs>
+      </configuration>
+    </execution>
+  </executions>
+</plugin>
+```
+
 To use the former set of plugins, we can add the following section to the `pom.xml` file:
 
 ```xml
