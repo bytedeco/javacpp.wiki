@@ -82,6 +82,7 @@ To use the built in JavaCPP plugin add this to your pom file
 </plugin>
 ```
 
+## Use Dependency and execute maven plugin
 To use the former set of plugins, we can add the following section to the `pom.xml` file:
 
 ```xml
