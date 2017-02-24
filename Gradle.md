@@ -31,12 +31,12 @@ To build the native bindings, we also need to execute javacpp from within the gr
 ```xml
 android {
     applicationVariants.all { variant ->
-        variant.javaCompile.doLast {
+        variant.javaCompiler.doLast {
             println 'javacpp ' + variant.name
             javaexec {
                 main 'org.bytedeco.javacpp.tools.Builder'
                 classpath '/path/to/javacpp.jar'
-                args '-cp', variant.javaCompile.destinationDir,
+                args '-cp', variant.javaCompiler.destinationDir,
                         '-properties', 'android-arm',
                         '-Dplatform.root=/path/to/android-ndk-r10e',
                         '-Dplatform.compiler=/path/to/android-ndk-r10e/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin/arm-linux-androideabi-g++',
