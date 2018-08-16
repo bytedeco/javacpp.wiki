@@ -4,6 +4,7 @@
  * [[Gradle]]
  * [[Interface Thrust and CUDA]]
  * [[Java Code]]
+ * [[Mapping Recipes]]
  * [[Maven]]
  * [[Native Code]]
  * [[Other Resources]]
