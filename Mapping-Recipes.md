@@ -37,7 +37,9 @@ $ javac -cp javacpp.jar NativeLibrary.java
 $ java -jar javacpp.jar NativeLibrary
 ```
 
-Note that, under the directory where the target `NativeLibrary.class` is located, the last call outputs a shared library into a subdirectory named after the platform (`linux-x86_64`, `macosx-x86_64`, `windows-x86_64`, etc) and also copies any dependent libraries, which need to be bundled as resources for the target class, either as files or inside a JAR file, it does not matter. The [`Loader`](http://bytedeco.org/javacpp/apidocs/org/bytedeco/javacpp/Loader.html) automatically extracts them in its cache when necessary. For platforms such as Android that already feature a native loader that expect to find the libraries in another directory, it can be specified in the platform properties under the `platform.library.path` entry. For reference, we can consult all the default platform properties in the source code resources here:
+**Note**: Any modifications to the target class `NativeLibrary` will get overwritten. If you would like to write manually additional code, consider [using a helper class](#writing-additional-code-in-a-helper-class).
+
+Also note that, under the directory where the target `NativeLibrary.class` is located, the last call outputs a shared library into a subdirectory named after the platform (`linux-x86_64`, `macosx-x86_64`, `windows-x86_64`, etc) and also copies any dependent libraries, which need to be bundled as resources for the target class, either as files or inside a JAR file, it does not matter. The [`Loader`](http://bytedeco.org/javacpp/apidocs/org/bytedeco/javacpp/Loader.html) automatically extracts them in its cache when necessary. For platforms such as Android that already feature a native loader that expect to find the libraries in another directory, it can be specified in the platform properties under the `platform.library.path` entry. For reference, we can consult all the default platform properties in the source code resources here:
 
  * https://github.com/bytedeco/javacpp/blob/master/src/main/resources/org/bytedeco/javacpp/properties/
 
@@ -56,6 +58,7 @@ However, until the parsing capabilities of JavaCPP improve, probably by relying 
  * [Specifying names to use in Java](#specifying-names-to-use-in-java)
  * [Mapping a declaration to custom code](#mapping-a-declaration-to-custom-code)
  * [Redefining the code of a macro](#redefining-the-code-of-a-macro)
+ * [Writing additional code in a helper class](#writing-additional-code-in-a-helper-class)
  * [Creating instances of C++ templates](#creating-instances-of-c-templates)
  * [Defining wrappers for basic C++ containers](#defining-wrappers-for-basic-c-containers)
  * [Using adapters for C++ container types](#using-adapters-for-c-container-types)
@@ -142,7 +145,7 @@ In this case, we generally need to use this kind of `Info` to be able to parse t
 infoMap.put(new Info("EXPORTS", "NOINLINE").cppTypes().annotations());
 ```
 
-An empty but non-null [`Info.cppTypes`](http://bytedeco.org/javacpp/apidocs/org/bytedeco/javacpp/tools/Info.html#cppTypes) list prevents the parser from trying to guess the type to assign to a variable, while an empty but non-null [`Info.annotations`](http://bytedeco.org/javacpp/apidocs/org/bytedeco/javacpp/tools/Info.html#annotations) instructs it to consider it like an attribute, but without any corresponding Java annotations, so its output is also empty.
+An empty but non-null [`Info.cppTypes`](http://bytedeco.org/javacpp/apidocs/org/bytedeco/javacpp/tools/Info.html#cppTypes) list prevents the parser from trying to guess the type to assign to a variable, while an empty but non-null [`Info.annotations`](http://bytedeco.org/javacpp/apidocs/org/bytedeco/javacpp/tools/Info.html#annotations) instructs it to consider it also like an attribute, but without any corresponding Java annotations, so its output is also empty.
 
 
 Defining macros and controlling their blocks
@@ -277,6 +280,57 @@ In the case of macros, it is also possible to redefine its entire content before
 ```java
 infoMap.put(new Info("DECORATE").cppText("#define DECORATE(returnType) returnType"));
 ```
+
+
+Writing additional code in a helper class
+-----------------------------------------
+
+If the parser does not fail, but does not get it quite right, or if we want to provide additional functionality specific to Java, such as custom deallocators with [`Pointer.DeallocatorReference`](http://bytedeco.org/javacpp/apidocs/org/bytedeco/javacpp/Pointer.DeallocatorReference.html), we can place that code in a *helper class*. For a library named `NativeLibrary`, it might look like this:
+
+```java
+import org.bytedeco.javacpp.*;
+import org.bytedeco.javacpp.annotation.*;
+
+public class NativeLibraryHelper extends NativeLibraryConfig {
+    /** Registers a custom deallocator when the user calls our DataHandle.create(). */
+    public static abstract class AbstractDataHandle extends Pointer {
+        protected static class ReleaseDeallocator extends NativeLibrary.DataHandle implements Pointer.Deallocator {
+            ReleaseDeallocator(NativeLibrary.DataHandle p) { super(p); }
+            @Override public void deallocate() { NativeLibrary.releaseData(this); }
+        }
+
+        public AbstractDataHandle(Pointer p) { super(p); }
+
+        public static NativeLibrary.DataHandle create() {
+            NativeLibrary.DataHandle p = NativeLibrary.createData();
+            if (p != null) {
+                p.deallocator(new ReleaseDeallocator(p));
+            }
+            return p;
+        }
+    }
+
+    public static void customDataMethod(NativeLibrary.DataHandle p) { /* ... */ }
+}
+```
+
+And then the only other thing we need to specify is the fully qualified name of that class in the [`@Properties(..., helper = "...")`](http://bytedeco.org/javacpp/apidocs/org/bytedeco/javacpp/annotation/Properties.html#helper--) annotation value:
+
+```java
+@Properties(
+    // ...
+    target = "NativeLibrary",
+    helper = "NativeLibraryHelper"
+)
+public class NativeLibraryConfig implements InfoMapper {
+    public void map(InfoMap infoMap) {
+        infoMap.put(new Info("DataStruct").pointerTypes("DataHandle").base("AbstractDataHandle"));
+        // ...
+    }
+}
+```
+
+This allows the target class to inherit from the helper class, such that we can refer from the target class to any method or class defined in the helper class, as well as vice versa.
 
 
 Creating instances of C++ templates
