@@ -29,7 +29,98 @@ APP_ABI := armeabi armeabi-v7a x86 # or simply 'all' then it will generate armea
 APP_STL := gnustl_static
 ```
 
-# Build without Maven
+# Build with gradle
+```
+apply plugin: 'com.android.application'
+def ndkPath
+
+android {
+    compileSdkVersion 25
+    buildToolsVersion "25.0.3"
+    defaultConfig {
+        applicationId "com.yourpackage"
+        minSdkVersion 22
+        targetSdkVersion 28
+        versionCode 1
+        versionName "1.0"
+        externalNativeBuild {
+            cmake {
+                cppFlags "-std=c++11 -frtti -fexceptions"
+            }
+        }
+        ndk {
+            // Specifies the ABI configurations of your native
+            // libraries Gradle should build and package with your APK.
+            abiFilters /**/ 'x86', 'x86_64', 'armeabi', 'armeabi-v7a','arm64-v8a'
+        }
+    }
+
+    externalNativeBuild {
+        android {
+            externalNativeBuild {
+                ndkPath = getNdkDirectory().toString()
+            }
+        }
+        cmake {
+            path "CMakeLists.txt"
+        }
+    }
+    sourceSets.main {
+        jniLibs.srcDir 'src/main/libs'
+        jni.srcDirs = [] //disable automatic ndk-build call
+    }
+}
+
+android.applicationVariants.all { variant ->
+    println("")
+    println 'variant.name: ' + variant.name
+    def projectDir = project.projectDir.absolutePath
+    def classesDir = variant.javaCompile.destinationDir
+    def jniDir = file("$projectDir/src/main/cpp/").absolutePath
+    println(projectDir)
+    println(classesDir)
+    println(jniDir)
+    println("++javacpp file path:" + (configurations.javacpp.asPath))
+    println(ndkPath)
+    println(configurations.javacpp.asPath)
+    // NOTE: The functionlity of javacpp is create jni cpp file from java code.++++++++++++++++
+    // javacpp workflow:
+    // 1.generate jni cpp file by javacpp-java code file.
+    // 2.nkd build with android.mk
+    // 3.common compile apk file.
+    variant.javaCompile.doLast {
+        println '===javacpp start==='
+        javaexec {
+            main = 'org.bytedeco.javacpp.tools.Builder'
+            //NOTE: jar version must be same with the dependency jar.
+            classpath = files(configurations.javacpp.asPath)
+            args '-cp', "$classesDir",
+                    '-properties', 'android-arm',
+                    '-Dplatform.root=' + ndkPath,
+                    '-Dplatform.compiler=' + ndkPath + '/toolchains/arm-linux-androideabi-4.9/prebuilt/linux-x86_64/bin/arm-linux-androideabi-g++',
+                    //NOTE: include path will auto work by javacpp.jar 1.1 version.(see Android.mk)
+//                    "-Dplatform.includepath=" + includePath+"/include:" +includePath+"/libs/armeabi/include",
+                    "-nocompile", "idl.baidu.cpp.*",
+                    "-d", "${jniDir}" // jni file destination folder.
+        }
+        println '===javacpp done==='
+    }
+}
+
+configurations {
+    javacpp
+}
+
+dependencies {
+    compile fileTree(dir: 'libs', include: ['*.jar'])
+    compile 'com.android.support:appcompat-v7:28.0.0'
+    compile 'com.android.support.constraint:constraint-layout:1.0.2'
+    compile 'org.bytedeco:javacpp:1.4.2'
+    javacpp 'org.bytedeco:javacpp:1.4.2'
+}
+```
+
+# Manual build
 1. Run javacpp
 
     ```cmd
