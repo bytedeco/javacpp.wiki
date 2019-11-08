@@ -31,10 +31,8 @@ public class NativeLibraryConfig implements InfoMapper {
 Along with the following commands to first parse the headers files into the target `NativeLibrary` class, and then link everything together:
 
 ```bash
-$ javac -cp javacpp.jar NativeLibraryConfig.java
-$ java -jar javacpp.jar NativeLibraryConfig
-$ javac -cp javacpp.jar NativeLibrary.java
-$ java -jar javacpp.jar NativeLibrary
+$ java -jar javacpp.jar NativeLibraryConfig.java
+$ java -jar javacpp.jar NativeLibrary.java
 ```
 
 **Note**: Any modifications to the target class `NativeLibrary` will get overwritten. If you would like to write manually additional code, consider [using a helper class](#writing-additional-code-in-a-helper-class).
