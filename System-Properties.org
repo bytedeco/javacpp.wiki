@@ -1,6 +1,6 @@
 JavaCPP allows you to modify some of its behavior at runtime with system properties. 
 
-You set the system properties when starting your application with the command line parameter `-Dpropertyname=value`.
+You set the system properties when starting your application with the command line parameter /-Dpropertyname=value/.
 
 The following system properties are defined:
 
