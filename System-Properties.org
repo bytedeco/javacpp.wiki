@@ -14,6 +14,7 @@ The following system properties are defined:
 | org.bytedeco.javacpp.maxRetries       | a number              | Maximum number of times to call System.gc() before giving up with OutOfMemoryError. Defaults to 10, where each retry is followed by a call to Thread.sleep(100) and Pointer.trimMemory(). |
 | org.bytedeco.javacpp.loadlibraries    | true, false           | |
 | org.bytedeco.javacpp.cachedir         | filesystem path       | Defaults to "~/.javacpp/cache". Specifies the folder where javacpp will unpack and cache native libraries |
+| org.bytedeco.javacpp.cachedir.nosubdir         | true, t       | *Do not* use a sub-directory named after the jar file when caching the unpacked library files |
 
 
 For more details take also a look at the JavaDoc too:
