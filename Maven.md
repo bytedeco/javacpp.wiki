@@ -31,7 +31,7 @@ To build the native bindings, we also need to execute JavaCPP from within the Ma
 
 To use the built in JavaCPP plugin add this to your pom file
 
-```
+```xml
 <plugin>
   <groupId>org.bytedeco</groupId>
   <artifactId>javacpp</artifactId>
@@ -84,7 +84,7 @@ To use the built in JavaCPP plugin add this to your pom file
 
 Add this to your properties to make it easier to skip parts of the build.
 If this is not needed you can also remove the skip values from the configuration in the above plugin.
-```
+```xml
 <properties>
   <javacpp.cppbuild.skip>false</javacpp.cppbuild.skip> <!-- To skip execution of cppbuild.sh: -Djavacpp.cppbuild.skip=true -->
   <javacpp.parser.skip>false</javacpp.parser.skip>     <!-- To skip header file parsing phase: -Djavacpp.parser.skip=true  -->
