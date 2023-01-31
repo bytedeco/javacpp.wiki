@@ -225,6 +225,11 @@ infoMap.put(new Info("filename.h").linePatterns("// START COMPLEX DECLARATIONS",
 
 Note that the strings need to be [regular expressions](https://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html). Moreover, the remaining lines must not contain any syntax errors introduced by the lines skipped. Further, without `Info.skip`, this works in reverse, whitelisting the lines to parse instead.
 
+Besides skipping linepatterns, it is also possible to skip a individual variables definitions:
+```java
+infoMap.put(new Info("FFI_SYSV", "FFI_THISCALL", "FFI_FASTCALL", "FFI_STDCALL", "FFI_PASCAL", "FFI_REGISTER", "FFI_MS_CDECL").skip())
+```
+
 
 Specifying names to use in Java
 -------------------------------
